@@ -1,0 +1,30 @@
+; Old Seer's Hut -------------------------------------------------------------
+; An interior: one 16x11 room entered from the overworld.
+;   greeting: <text>              shown on entering ({hint} = the seer's advice)
+;   keeper <x> <y> <sprite>       someone behind the counter (blocks the way)
+;   ware <x> <y> <item|gamble|spring> <price>   step on it to pay and take it
+;   item <x> <y> <kind>           a free treasure, taken once
+; Tiles as in dungeons: # wall  _ floor  B block  ~ water  S stairs out (needs a warp)
+; ---------------------------------------------------------------------------
+name: Old Seer's Hut
+kind: interior
+rooms: 1 x 1
+greeting: Old Seer: "{hint}"
+keeper 7 3 seer
+
+; the stairs lead back out to the door
+warp 7 10 overworld 131 59
+warp 8 10 overworld 131 59
+
+room 0 0
+################
+#______________#
+#_B__________B_#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#_B__________B_#
+#______________#
+#######SS#######

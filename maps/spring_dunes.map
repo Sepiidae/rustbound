@@ -1,0 +1,33 @@
+; Hidden Spring -------------------------------------------------------------
+; An interior: one 16x11 room entered from the overworld.
+;   greeting: <text>              shown on entering ({hint} = the seer's advice)
+;   keeper <x> <y> <sprite>       someone behind the counter (blocks the way)
+;   ware <x> <y> <item|gamble|spring> <price>   step on it to pay and take it
+;   item <x> <y> <kind>           a free treasure, taken once
+; Tiles as in dungeons: # wall  _ floor  B block  ~ water  S stairs out (needs a warp)
+; ---------------------------------------------------------------------------
+name: Hidden Spring
+kind: interior
+rooms: 1 x 1
+greeting: A cool spring, hidden from the sun. Step in to rest.
+ware 7 5 spring 0
+ware 8 5 spring 0
+ware 7 6 spring 0
+ware 8 6 spring 0
+
+; the stairs lead back out to the door
+warp 7 10 overworld 190 68
+warp 8 10 overworld 190 68
+
+room 0 0
+################
+#______________#
+#______________#
+#____B____B____#
+#______________#
+#______________#
+#______________#
+#______________#
+#____B____B____#
+#______________#
+#######SS#######

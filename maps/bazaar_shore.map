@@ -1,0 +1,35 @@
+; Glasswater Bazaar -------------------------------------------------------------
+; An interior: one 16x11 room entered from the overworld.
+;   greeting: <text>              shown on entering ({hint} = the seer's advice)
+;   keeper <x> <y> <sprite>       someone behind the counter (blocks the way)
+;   ware <x> <y> <item|gamble|spring> <price>   step on it to pay and take it
+;   item <x> <y> <kind>           a free treasure, taken once
+; Tiles as in dungeons: # wall  _ floor  B block  ~ water  S stairs out (needs a warp)
+; ---------------------------------------------------------------------------
+name: Glasswater Bazaar
+kind: interior
+rooms: 1 x 1
+greeting: Merchant: "Rare goods from across the lake! Gems only."
+keeper 7 3 keeper
+ware 3 5 heart_container 80
+ware 5 5 mend_tome 60
+ware 7 6 bombs 10
+ware 10 5 elixir 15
+ware 12 5 magic_jar 8
+
+; the stairs lead back out to the door
+warp 7 10 overworld 209 15
+warp 8 10 overworld 209 15
+
+room 0 0
+################
+#______________#
+#_B__________B_#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#######SS#######

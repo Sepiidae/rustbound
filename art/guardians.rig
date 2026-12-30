@@ -1,0 +1,88 @@
+; Guardian rigs: how each dungeon's guardian is assembled from several sprites.
+; Read by the game (src/guardians.rs) and by tools/render_sprites.py.
+;
+; guardian <map id>                 starts a rig; ends with "end"
+; core <sprite> [nocharge] [nofan]   the main body. It takes the map's boss_hp hits.
+;                                    nocharge = never charges, nofan = never fires its 5-way fan
+; part <sprite> <motion> [options]   a piece that moves with the core. Motions (in tiles):
+;     fixed <dx> <dy>                        stays at that offset from the core
+;     orbit <radius> <speed> <phase>         circles the core; phase 0-1 spaces parts out
+;     sway <dx> <dy> <ax> <ay> <speed> <phase>   offset plus a back-and-forth swing
+;     trail <index> <spacing>                follows the core's path; segment <index> sits
+;                                            index x spacing x 0.05 tiles back along it
+;   Options:
+;     hp <n>        hits to break it (0 or absent = armour that can't be broken)
+;     shield        the core can't be hurt while any shield part survives
+;     shoots <seconds> <speed> [fire]   fires at Wren; "fire" = a heavy fireball (1 heart,
+;                   can't be knocked away), otherwise a small stone (half a heart)
+;     behind        drawn behind the core      flip   mirrored left-right
+;     size <half>   half-width of its hitbox in tiles (default 0.4)
+
+guardian dungeon1
+; Gorehorn: break both antlers, then strike the head
+core boss_dungeon1
+part gorehorn_antler sway -0.75 -1.05 0 0.04 3 0 hp 2 shield behind
+part gorehorn_antler sway 0.75 -1.05 0 0.04 3 0.5 hp 2 shield behind flip
+end
+
+guardian dungeon2
+; Cinderhorn: its horns spit fire on their own; the body can be hit at any time
+core boss_dungeon2
+part cinder_horn fixed -0.8 -1.0 hp 3 shoots 2.8 5 fire behind
+part cinder_horn fixed 0.8 -1.0 hp 3 shoots 2.8 5 fire behind flip
+end
+
+guardian dungeon3
+; Bramblejaw: four thorn pods circle the maw and shield it, spitting thorns
+core boss_dungeon3 nocharge
+part thorn_pod orbit 1.45 1.3 0 hp 2 shield shoots 3.6 5
+part thorn_pod orbit 1.45 1.3 0.25 hp 2 shield shoots 3.6 5
+part thorn_pod orbit 1.45 1.3 0.5 hp 2 shield shoots 3.6 5
+part thorn_pod orbit 1.45 1.3 0.75 hp 2 shield shoots 3.6 5
+end
+
+guardian dungeon4
+; Mirefang: two fins sweep at its sides and spray water; the head is always open
+core boss_dungeon4
+part mire_fin sway -1.05 0.1 -0.12 0 5 0 hp 2 shoots 3.0 6 behind
+part mire_fin sway 1.05 0.1 0.12 0 5 0 hp 2 shoots 3.0 6 behind flip
+end
+
+guardian dungeon5
+; Ashwing: flapping wings shield the body and shed burning feathers
+core boss_dungeon5 nofan
+part ash_wing sway -1.1 -0.25 0 0.28 7 0 hp 3 shield shoots 3.4 5 fire behind size 0.5
+part ash_wing sway 1.1 -0.25 0 0.28 7 0 hp 3 shield shoots 3.4 5 fire behind flip size 0.5
+end
+
+guardian dungeon6
+; Dunewyrm: an armoured body trails behind the head; only the head can be hurt
+core boss_dungeon6
+part dune_segment trail 1 12 behind
+part dune_segment trail 2 12 behind
+part dune_segment trail 3 12 behind
+part dune_segment trail 4 12 behind
+part dune_segment trail 5 12 behind
+part dune_segment trail 6 12 behind
+end
+
+guardian dungeon7
+; Rotheart: two branch arms guard the rotten heart and throw seeds
+core boss_dungeon7 nocharge
+part rot_branch sway -1.05 -0.55 -0.15 0.15 2.5 0 hp 3 shield shoots 3.2 5 behind
+part rot_branch sway 1.05 -0.55 0.15 0.15 2.5 0.5 hp 3 shield shoots 3.2 5 behind flip
+end
+
+guardian dungeon8
+; Brineclaw: snapping claws must be broken before the shell cracks
+core boss_dungeon8
+part brine_claw sway -1.2 -0.3 -0.15 0 4 0 hp 3 shield size 0.5
+part brine_claw sway 1.2 -0.3 0.15 0 4 0.5 hp 3 shield flip size 0.5
+end
+
+guardian dungeon9
+; the Hollow King: two gauntlets orbit him, hurling fire, and shield him
+core boss_dungeon9
+part hollow_gauntlet orbit 1.65 1.6 0 hp 4 shield shoots 2.6 5 fire
+part hollow_gauntlet orbit 1.65 1.6 0.5 hp 4 shield shoots 2.6 5 fire flip
+end

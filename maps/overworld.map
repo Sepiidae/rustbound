@@ -1,0 +1,1862 @@
+; Rustbound map file -----------------------------------------------------
+; The world is a grid of rooms (screens). Each room is 16 columns x 11 rows.
+; "room <col> <row>" is followed by exactly 11 lines of 16 characters.
+; Lines starting with ';' are comments (only outside room blocks).
+;
+; Tiles:   . grass   , path   f flowers   T tree   ^ rock   ~ water
+;          b bush (cut it with the sword)   D cave entrance (needs a warp)
+; Markers: P player start   w sword   k key   h heart container
+;          g gem cache   e blob   s spitter   v bat
+;
+; Gates (cleared for good; a gate on a warp tile hides a cave and turns into one):
+;          % cracked rock (bomb)   Y withered thicket (Ember spell)   O boulder (Ring of Strength)
+;          ! eye-stone (arrow)
+; Water:   ~ shallow (swim with flippers)   W deep (raft only)   = dock (launch the raft)
+; Huts:    + door of a shop, den or hut (needs a warp)
+; item <x> <y> <kind>   places a treasure (see README for the kinds)
+;
+; warp <x> <y> <target-map> <target-x> <target-y>   (global tile coordinates)
+; region <x0> <y0> <x1> <y1> <name>   (room coordinates, first match wins)
+;
+; Greenreach is 16 x 8 screens, the same size as the 1986 original's overworld.
+; It was bootstrapped by tools/gen_world.py; edit this file by hand from here on.
+; -------------------------------------------------------------------------
+name: Greenreach
+kind: overworld
+rooms: 16 x 8
+
+region 6 5 8 7 Greenreach Meadow
+region 0 0 3 7 Whispering Wood
+region 13 0 15 7 Glasswater Shore
+region 4 0 12 1 Ashen Peaks
+region 10 5 12 7 Sunscar Dunes
+region 0 0 15 7 Greenreach Plains
+
+; Level 1: Mossy Hollow
+warp 99 57 dungeon1 23 64
+; Level 2: Ember Crag
+warp 183 2 dungeon2 39 31
+; Level 3: Thornmaze
+warp 25 35 dungeon3 55 42
+; Level 4: Tidewell
+warp 231 24 dungeon4 23 64
+; Level 5: Cinder Spire
+warp 103 2 dungeon5 39 86
+; Level 6: Sandglass Vault
+warp 179 68 dungeon6 39 86
+; Level 7: Gloomroot
+warp 7 68 dungeon7 39 86
+; Level 8: Saltfang Grotto
+warp 246 46 dungeon8 55 53
+; Level 9: Hollow Throne
+warp 135 2 dungeon9 55 86
+
+; Huts, shops, dens and secret caves (interiors are 1x1-room maps; you arrive at 7 9)
+; Meadow General Store
+warp 107 56 shop_meadow 7 9
+; Old Seer's hut
+warp 131 58 seer_meadow 7 9
+; The Lucky Lantern (gambling den)
+warp 148 47 den_plains 7 9
+; Glasswater Bazaar
+warp 209 14 bazaar_shore 7 9
+; secret: heart shrine behind cracked rock
+warp 120 1 shrine_peaks 7 9
+; secret: smithy behind an eye-stone
+warp 170 13 smithy_peaks 7 9
+; secret: hermit's grotto behind a thicket
+warp 38 48 hermit_wood 7 9
+; secret: healing spring behind a boulder
+warp 190 67 spring_dunes 7 9
+
+; forest
+room 0 0
+TTTTTTTTTTTTTTTT
+T.TT.........T.T
+T.....T.TT...TTT
+T.....TT.s...TTT
+T..e..TT.....T,,
+T......,,,,,,,,,
+T....T.,,,,,,,,,
+T.b.....TT,,b..T
+T.eb.e..TT,,TTTT
+T.......,,,,TTTT
+TTTTTTTT,,,,TTTT
+
+; forest
+room 1 0
+TTTTTTTTTTTTTTTT
+T.........TT...T
+T.........TT..,,
+T....TT,,,,,,,,,
+,,.TT..,,s,,,,,,
+,,,,s,,,,,..T..T
+,,,,,,,,,,..T..T
+T.....TT,,.sT..T
+TT....TT,,ebT..T
+T.....,,,,.TT..T
+TTTTTT,,,,TTTTTT
+
+; forest
+room 2 0
+TTTTTTTTTTTTTTTT
+T.TTT..........T
+,,TbT......s...T
+,,,,,,,,,...TT.T
+,,,,,,s,,...TT,,
+T......,,,,,,,,,
+T..T...s,,,,,,,,
+T...........s,.T
+T.T....b.T..,,.T
+T.T...TT.T,,,,.T
+TTTTTTTTTT,,,,TT
+
+; forest
+room 3 0
+TTTTTTTTTTTTTTTT
+T...TTTTTTTb...T
+T.TTTTT.TTT..TbT
+T.TT..T.TT...bTT
+,,........s...TT
+,,,,,,,,,,,....T
+,,,,,,,e,,,...,,
+T.e....,,,,,s,,,
+T......,,,,,,,,,
+T......,,,,....T
+TTTTTTT,,,,TTTTT
+
+; mountains
+room 4 0
+^^^^^^^^^^^^^^^^
+^.......^^^.^..^
+^.^^^bbb....^s.^
+^..^^bhb^..s...^
+^..^^bbb^^^....^
+^......,,......^
+,,.....,,^ss...^
+,,,,,,,,,^^....^
+,,,,,,,,.^^..^^^
+^...^......T.^^^
+^^^^^^^^^^^^^^^^
+
+; mountains
+room 5 0
+^^^^^^^^^^^^^^^^
+^..............^
+^....s.........^
+^..............^
+^..........TT..^
+^......,,s.....^
+^.^.s..,,......^
+^^^...^,,^.^...^
+^^....^,,..^.v.^
+^^...,,,,......^
+^^^^^,,,,^^^^^^^
+
+; mountains
+room 6 0
+^^^^^^^^^^^^^^^^
+^....^^^^^...^^^
+^.^^^^^D^^...^^^
+^.^s..~,~.^^^s,,
+^.^....~,,,,,,,,
+^......,,,,,,,,,
+^^^^...s.......^
+^^..........^^^^
+^..^^.......^^^^
+^..^^..........^
+^^^^^^^^^^^^^^^^
+
+; mountains
+room 7 0
+^^^^^^^^^^^^^^^^
+^....^^^%^^....^
+^....^^..T^...,,
+,,.v...,,,,,,,,,
+,,,,v,,,,,,,,,,,
+,,,,,,s,,,,,,..^
+^......,,,,,,..^
+^.^^^.^^...s,..^
+^.....^^...,,T.^
+^........,,,,..^
+^^^^^^^^^,,,,^^^
+
+; mountains
+room 8 0
+^^^^^^^^^^^^^^^^
+^....^^^^^.....^
+,,...^^D^^v.ss.^
+,,,,,,,,,......^
+,,,,s,,,,....^.^
+^^.^^..,,....^,,
+^^.^^..,,,,,,,,,
+^.....^,,,,,,,,,
+^..^^^^....T...^
+^T^^...........^
+^^^^^^^^^^^^^^^^
+
+; mountains
+room 9 0
+^^^^^^^^^^^^^^^^
+^..............^
+^.s^^..s...^^^^^
+^..^^....T.s...^
+^...^^......^..^
+,,..^^.,,..v^..^
+,,,,,,,,,......^
+,,,,,,,,.......^
+^.....^^^......^
+^^.T........^..^
+^^^^^^^^^^^^^^^^
+
+; mountains
+room 10 0
+^^^^^^^^^^^^^^^^
+^..............^
+^........s^^...^
+^.........^^...^
+^.....^...^^^..^
+^......,sv....,,
+^......,,,,,,,,,
+^.^^...,,,,,,,,,
+^.^^.v.........^
+^..^...........^
+^^^^^^^^^^^^^^^^
+
+; mountains
+room 11 0
+^^^^^^^^^^^^^^^^
+^....^^^^^....^^
+^.^^^^^%^^....^^
+^......v,......^
+^.s^^^.,,.T.T^^^
+,,.....s,....^^^
+,,,,,,,,,......^
+,,,,,,,,,...^..^
+^..^...,s.^^^..^
+^.^^.,,,,......^
+^^^^^,,,,^^^^^^^
+
+; mountains
+room 12 0
+^^^^^^^^^^^^^^^^
+^.........^^...^
+^^..^..^..^^...^
+^......^.......^
+^..............^
+^.^....,,,^....^
+^.^....,,,^..s.^
+^T.v....,,.....^
+^....sv.,,.....^
+^.....,,,,.....^
+^^^^^^,,,,^^^^^^
+
+; shore
+room 13 0
+TTTTTTTTTTTTTTTT
+T.....~~~~~T...T
+T.....~~~~~.v.,,
+T~~~...,,,,,,,,,
+T~TT.v.,,,,,,,,,
+T~TT.T.,,,,....T
+T...e..,,,,....T
+T........,,....T
+T....TT..,,v...T
+T..T.TT,,,,....T
+TTTTTTT,,,,TTTTT
+
+; shore
+room 14 0
+TTTTTTTTTTTTTTTT
+T..f....~~~~~..T
+,,......~~~TT..T
+,,,,,,,,,..TT..T
+,,,,,,,,,.....fT
+T...v..,,,,,,,.T
+T....TT,,,,,,,,,
+T...~TT,v,,,,,,,
+T.v.~~f,,,,,,e,,
+T.........,,,,.T
+TTTTTTTTTT,,,,TT
+
+; shore
+room 15 0
+TTTTTTTTTTTTTTTT
+T..............T
+T..............T
+TfT..v.........T
+T.....v..fTT~~.T
+T...,,,,,~TT~~.T
+,,..,,vv,~~~~~.T
+,,,,,,,,,~TT~~.T
+,,,,,,,,.~TT~~.T
+T.,,,,.T.~~~~~.T
+TT,,,,TTTTTTTTTT
+
+; forest
+room 0 1
+TTTTTTTT,,,,TTTT
+T.......,,,,...T
+T.....TTb.,,..TT
+T.....TTT.,s..TT
+T..eTTT.bT,,.TTT
+T.....T,e,,,...T
+T......,,,,...,,
+T..eTT.,,,,,,,,,
+T..TTT.,,,,,,,,,
+T..TT..,,,,....T
+TTTTTTT,,,,TTTTT
+
+; forest
+room 1 1
+TTTTTT,,,,TTTTTT
+T.T.TT,,,,.....T
+T.T.....,,.....T
+T.TT.TT.,,ee...T
+T.TT.TT.,,e.bbbT
+T.Ts.TT,,,,.bhbT
+,,TT..b,,,,.bbbT
+,,,,,,,,,,,....T
+,,,,,,,,.,,....T
+T..b...,,,,....T
+TTTTTTT,,,,TTTTT
+
+; forest
+room 2 1
+TTTTTTTTTT,,,,TT
+T.........,,,,.T
+TT.........e,,.T
+T.TT.....T.s,,.T
+T..TT..b.TT.,,.T
+T.e....,,,,,,,.T
+T..TT..,,,,,,T.T
+T.sTT..,,...TT.T
+T......,,...TT.T
+T....,,,,......T
+TTTTT,,,,TTTTTTT
+
+; forest
+room 3 1
+TTTTTTT,,,,TTTTT
+TTT..T.,,,,..T.T
+TTT..Tb.e,,....T
+T.TT.TT..,,.TT,,
+T.TT...,,,,,,,,,
+TT.T...,e,,,,,,,
+TT.e..T,,,.T...T
+T......,,...s..T
+T......,,....T.T
+T.TT.,,,,......T
+TTTTT,,,,TTTTTTT
+
+; mountains
+room 4 1
+^^^^^^^^^^^^^^^^
+^...^^.^^^.....^
+^...^^^...s..s.^
+,,.......v.....^
+,,,s,,,,,......^
+,,,,,,,,,.....,,
+^.^^^^,,,,,,,,,,
+^.^^^^,,,,,,,,,,
+^..^^^,,..^^^..^
+^...,,,,.......^
+^^^^,,,,^^^^^^^^
+
+; mountains
+room 5 1
+^^^^^,,,,^^^^^^^
+^.^..,,,,..^^..^
+^.^....,,..^^s.^
+^......,,.^^^..^
+^...T..,,.^^^..^
+,,....s,,,,,,..^
+,,,,,,,,s,s,,^,,
+,,,,,,,,,,,,,,,,
+^......,,,,,,,,,
+^^^^.....,,,,..^
+^^^^^^^^^,,,,^^^
+
+; mountains
+room 6 1
+^^^^^^^^^^^^^^^^
+^..............^
+^^^^^^.........^
+^^^.^..^^^^^...^
+^^^^.s....^T^^.^
+^......,s.....,,
+,,.s...,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,.......^
+^............T.^
+^^^^^^^^^^^^^^^^
+
+; mountains
+room 7 1
+^^^^^^^^^,,,,^^^
+^.^......,,,,..^
+^...s.^^^..,,..^
+^..^.s.....,,..^
+^........v.,,..^
+,,....,,,,,,,.,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+^^^...,,..^^T.^^
+^^^.,,,,T^^^..^^
+^^^^,,,,^^^^^^^^
+
+; mountains
+room 8 1
+^^^^^^^^^^^^^^^^
+^..^^^.........^
+^.^^.....^^^^..^
+^.^.......s.^..^
+^.....s.......,,
+,,.^^^.,,,,v,,,,
+,,,,,,,,,,,,,,,,
+,,,,s,,,.,,..^.^
+^.^^^^...,,..^.^
+^.T....,,,,....^
+^^^^^^^,,,,^^^^^
+
+; mountains
+room 9 1
+^^^^^^^^^^^^^^^^
+^^^..........^.^
+^^^............^
+^^^^^^....ss...^
+,,.v^^.........^
+,,,,,,,,,,,,..,,
+,,,,,,,,,,,,,,,,
+^......,,,,,,v,,
+^.^...^^^.,,..^^
+^.^..^^^,,,,...^
+^^^^^^^^,,,,^^^^
+
+; mountains
+room 10 1
+^^^^^^^^^^^^^^^^
+^........^^^^..^
+^..s...^^^!^^.,,
+^...^..,,,,,,,,,
+^.T.^..,,,,,,,,,
+,,.....,,.s....^
+,,,,,,,,,......^
+,,,,,,,,...^^^.^
+^.v.....s..^^^.^
+^..^...........^
+^^^^^^^^^^^^^^^^
+
+; mountains
+room 11 1
+^^^^^,,,,^^^^^^^
+^..^^,,,,^.....^
+,,.^^..,,^.....^
+,,,,s,,,,.ss...^
+,,,,,,,,,......^
+^......,,,,,,.,,
+^......,,,,,,,,,
+^^^s..^,,,,,,,,,
+^^^........,,..^
+^........,,,,.^^
+^^^^^^^^^,,,,^^^
+
+; mountains
+room 12 1
+^^^^^^,,,,^^^^^^
+^.....,,,,.....^
+^...^^^.,,..^^^^
+^....^^.,,...^^^
+^..^^...,,v....^
+,,..^..,,ss,,^.^
+,,,,,,,,,vg,,^,,
+,,,,,,,,,,,,,,,,
+^.^^^..,,,,,,,,,
+^........,,,,..^
+^^^^^^^^^,,,,^^^
+
+; shore
+room 13 1
+TTTTTTT,,,,TTTTT
+Tf.~~~~,,,,....T
+TTTf~~~..,,....T
+T+T~~~~TT,,.T..T
+T......TT,,.f..T
+T.v....,,,,...,,
+,,.....,,,,,,,,,
+,,,,,,v,,,v,,,,,
+,,,,,,,,,..v...T
+T...T,,,,....T.T
+TTTTT,,,,TTTTTTT
+
+; shore
+room 14 1
+TTTTTTTTTT,,,,TT
+T....~~~~.,,,,.T
+T....~~~~...,,.T
+T....TT~~...,v.T
+T....TT.....,,.T
+,,....v,,,,,,,.T
+,,,,,,,,,,,,,..T
+,,,,,,,,.......T
+T...TT...vv....T
+T...TT.........T
+TTTTTTTTTTTTTTTT
+
+; shore
+room 15 1
+TT,,,,TTTTTTTTTT
+T.,,,,...~~~~..T
+T...,,...~f~~T.T
+T...,e.g.~~~...T
+T.f.,,v...v....T
+T...,,,,,..TT..T
+TT..,,,,...TT..T
+T............T.T
+T.........v....T
+T..............T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 0 2
+TTTTTTT,,,,TTTTT
+T...TT.,,,,..b.T
+T..T..T..,,.b..T
+T..T.TT..,,e..,,
+T..T.TT,e,,,,,,,
+T..T.T.,,,e,,,,,
+T..g...,,,,,...T
+T.....eT..,,TT.T
+T......T..,,TT.T
+T.......,,,,.TTT
+TTTTTTTT,,,,TTTT
+
+; forest
+room 1 2
+TTTTTTT,,,,TTTTT
+T....T.,,,,..b.T
+TT..sT.TT,,Te..T
+,,TT....T,,....T
+,,,,,,,,s,,...,,
+,,,,,,,,,,,,,,,,
+T....,,,,,,,,,,,
+T....,,eTT..TT.T
+T....,,....TTT.T
+T..,,,,......T.T
+TTT,,,,TTTTTTTTT
+
+; forest
+room 2 2
+TTTTT,,,,TTTTTTT
+T.TT.,,,,..TT..T
+T......,,...TT.T
+T.....T,,......T
+,,TT..T,,.T.TT.T
+,,,,,,,e,,,,,..T
+,,,,,e,,,,s,,..T
+T....TTe...,,..T
+T......bT..,,..T
+T......TT,,,,..T
+TTTTTTTTT,,,,TTT
+
+; forest
+room 3 2
+TTTTT,,,,TTTTTTT
+T....,,,,T.....T
+T...T.e,,TTTT..T
+T...T..,e.TT...T
+T.T.bT.,,......T
+T.T.T.b,,,,,,.,,
+T...e..,,,,,,,,,
+T...TT.s,,,,,,,,
+T.T.TT.bTTT,,..T
+TTT.....T,,,,..T
+TTTTTTTTT,,,,TTT
+
+; plains
+room 4 2
+TTTT,,,,TTTTTTTT
+T.f.,,,,..TT...T
+T.e...,,..TT..bT
+T.f...,,..TT...T
+T..TT.e,......,,
+,,.TTf,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,.f.se.bT
+T.TT...f..b....T
+T.TT..f........T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 5 2
+TTTTTTTTT,,,,TTT
+T......f.,,,,..T
+T.Tb....TT.,,..T
+T.TT....TT.,,..T
+,,e..f..bT.,,.bT
+,,,,,,,,,,,,,..T
+,,,,,,,,,,,,,..T
+Tf.........,,fbT
+T.TTe......e,e.T
+T.TT.b...,,,,f.T
+TTTTTTTTT,,,,TTT
+
+; plains
+room 6 2
+TTTTTTTTTTTTTTTT
+TTb............T
+TTf..b.......b.T
+T.b......e.....T
+T....TT......fTT
+T...fTT,,,,,,TTT
+T......,,,,,,..T
+Tf.eeb.....,,TTT
+TTTs.......,,TTT
+TTT......,,,,..T
+TTTTTTTTT,,,,TTT
+
+; plains
+room 7 2
+TTTT,,,,TTTTTTTT
+T...,,,,TTTT...T
+T.....s,TbTTT..T
+T.....,,..sTT.,,
+Tb..b.,,,,,,,,,,
+T..bT.,,,,,,,,,,
+T..TT.,,....e..T
+T............f.T
+T..............T
+T....f.........T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 8 2
+TTTTTTT,,,,TTTTT
+T.....b,,,,.TT.T
+T..e.....,,bTT.T
+,,.......,,TT..T
+,,,,,,,,,,,Tfe.T
+,,,,,,,,,,,....T
+T...,,,,,,.....T
+T...,,.....TT..T
+Tb..,,.e...TT..T
+T.,,,,.........T
+TT,,,,TTTTTTTTTT
+
+; plains
+room 9 2
+TTTTTTTT,,,,TTTT
+T.......,,,,...T
+T.....e...,,...T
+T...b..f..,,TT.T
+TTT.......,,TT,,
+TTT..TT,,,,,,,,,
+T...bfT,,,,,,,,,
+T.e..f.e,,..f..T
+Tf.f....,,...b.T
+T.....,,,,.....T
+TTTTTT,,,,TTTTTT
+
+; plains
+room 10 2
+TTTTTTTTTTTTTTTT
+TTT..........b.T
+TTT....e.......T
+T.....e........T
+,,..........TT.T
+,,s,,,,,,,,.TT.T
+,,,,,,,,,,,....T
+Tb.TT...f,,....T
+T..TTTT..,,....T
+T..f.Tb,,,,....T
+TTTTTTT,,,,TTTTT
+
+; plains
+room 11 2
+TTTTTTTTT,,,,TTT
+T.......f,,,,..T
+T.b..s..b..,,..T
+T...TT.....,,b.T
+Tf..TT.....,,f.T
+T.f..,,,e,,,,e.T
+T....,,,,,s,.TTT
+T.TT.,,..TTT.TTT
+T.Tb.,,..TTT...T
+T..,,,,........T
+TTT,,,,TTTTTTTTT
+
+; plains
+room 12 2
+TTTTTTTTT,,,,TTT
+T.TT...TT,,,,..T
+TfTTf.eTTe.,e.,,
+T...b..,,,,,,,,,
+T..f...,,,,,,,,,
+T...b.f,,,,g,b.T
+T.....e,,,,,...T
+T......,,......T
+T......,,......T
+T....,,,,......T
+TTTTT,,,,TTTTTTT
+
+; shore
+room 13 2
+TTTTT,,,,TTTTTTT
+T....,,,,......T
+,,.....,,......T
+,,,,,,e,,.~~TT~T
+,,,,,,,,,.~~TT~T
+T....v.,,,~~~~~T
+T...f..v,,....,,
+T......,,,,,,,,,
+T.....fv,,,,,,,,
+T.....,,,,.T...T
+TTTTTT,,,,TTTTTT
+
+; shore
+room 14 2
+TTTTTTTTTTTTTTTT
+T....^^^^^.....T
+T...v^^O^^f~~~~T
+T......,,.~~~~~T
+T......,,.....,,
+T......,g,,,,,,,
+,,.....,,,,,,e,,
+,,,,,,,,,e.T...T
+,,,,v,,,.TT....T
+T........fT....T
+TTTTTTTTTTTTTTTT
+
+; shore
+room 15 2
+TTTTTTTTTTTTTTTT
+TT.............T
+T..............T
+T.~~~....e.....T
+,,~~~....eT....T
+,,,,v,,,,..e...T
+,,,,,,,,.......T
+T.......f......T
+T........TT....T
+T........TT....T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 0 3
+TTTTTTTT,,,,TTTT
+T.T.....,,,,...T
+T...T..TT.,,...T
+T...T..TT.e,...T
+TT...TT...,,...T
+T....TT,,,,,e..T
+T..TT..,,,,..e.T
+T.........e.T..T
+T...........TTTT
+TTT...........bT
+TTTTTTTTTTTTTTTT
+
+; forest
+room 1 3
+TTT,,,,TTTTTTTTT
+T..,,,,^^^^^Tb.T
+T....,,^^Y^^T..T
+TT...,,.e,,...,,
+T..T.,,,,,,s,,,,
+T....,,,,,,g,,,,
+T.bTT,,,,,,..T.T
+T..TT.TT.,,TeT.T
+TT..T.TT.,,Te.TT
+Tb..T..,,,,.TTTT
+TTTTTTT,,,,TTTTT
+
+; forest
+room 2 3
+TTTTTTTTT,,,,TTT
+T.TTTTbTT,,,,.bT
+T.TTTTTTT..,,T.T
+,,.....T.T.,,T.T
+,,,,,s,,,..,,e,,
+,,,,,,,,,,,,,,,,
+T......,,,,,,,,,
+T.sT..b.T..e,..T
+T.......TT.,,..T
+T...T....,,,,..T
+TTTTTTTTT,,,,TTT
+
+; forest
+room 3 3
+TTTTTTTTT,,,,TTT
+Tb.T.....,,,,..T
+TTTT.....bT,,..T
+TTTTT.....T,,.,,
+,,TTT..,,,,,,,,,
+,,,,,e,,,,s,,,,,
+,,,e,,,,,,,,e.TT
+T...T.........TT
+T...T...TTTT...T
+T.....T........T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 4 3
+TTTTTTTTTTTTTTTT
+Tb.............T
+T......e.......T
+,,....b....ff..T
+,,,,,,,,,.e.TTTT
+,,,,,,,,,.s.TTTT
+T......,....eTTT
+T.....TT....f..T
+T.....TTTT..b..T
+T.......TT.....T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 5 3
+TTTTTTTTT,,,,TTT
+T.TT..bT.,,,,..T
+T.TT.TTT...,,..T
+T...eTf....e,..T
+T..........,,..T
+T...,,e,,,,,,b.T
+T...,,,,,,,,s..T
+TTT.,,b.......bT
+TbT.,,.....f...T
+T.,,,,.........T
+TT,,,,TTTTTTTTTT
+
+; plains
+room 6 3
+TTTTTTTTT,,,,TTT
+T........,,,,..T
+T..........,,.,,
+T.....g,,,,,,,,,
+T......s,,,,,,,,
+T.fb...,,,,,,TTT
+T......,,,,,.TTT
+T...fT..TT.f...T
+T..sTT..Tb...TTT
+T...........fTTT
+TTTTTTTTTTTTTTTT
+
+; plains
+room 7 3
+TTTTTTTTTTTTTTTT
+T..f......f....T
+,,..e..........T
+,,,,,,,,,...e..T
+,,,,,,,,,bTT...T
+Tb.....,,.TT...T
+T......,,......T
+T......,,....f.T
+T.f....,,......T
+T....,,,,......T
+TTTTT,,,,TTTTTTT
+
+; plains
+room 8 3
+TT,,,,TTTTTTTTTT
+T.,,,,.........T
+TTTb,,..fT.....T
+TTT.,,..TT.....T
+T...,,.....e..fT
+T...,,,,,....b.T
+T...,,,,,.....,,
+Tf..,,.s,,,,,,,,
+T...,,e,,,,,,,,,
+T.,,,,.........T
+TT,,,,TTTTTTTTTT
+
+; plains
+room 9 3
+TTTTTT,,,,TTTTTT
+T..TT.,,,,.TT..T
+T.TTT..f,,TTT..T
+T.TT....,,TT...T
+T.......,,TT...T
+T.e....,e,...f,,
+,,e....,,,,,,,,,
+,,,,,,,,,,,e,,,,
+,,,,,,,,b...b..T
+T..............T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 10 3
+TTTTTTT,,,,TTTTT
+T...b..,,,,..f.T
+T...TT...,,....T
+T...TTf..,,....T
+T.s..Tb..,,...,,
+,,.....,,,s,,,,,
+,,,,,,,,,,e,,,,,
+,,,,,,,,..,,...T
+T.f.......,,.TTT
+T.......,,,,fTTT
+TTTTTTTT,,,,TTTT
+
+; plains
+room 11 3
+TTT,,,,TTTTTTTTT
+Tf.,,,,........T
+T..TT,,TT..s...T
+T..bb,,TT.TT...T
+,,...,,...TTs..T
+,,,,,,,,,e,,...T
+,,,,,,,,,,,,..bT
+T..TT.....,,b.fT
+T..TT..e..,,f..T
+T.......,,,,...T
+TTTTTTTT,,,,TTTT
+
+; plains
+room 12 3
+TTTTT,,,,TTTTTTT
+T....,,,,TT....T
+T......,,TTe..,,
+T...f..,,,,,,,,,
+T....Tb,,,,,,,,,
+T....TT,,,,....T
+T....es,,,,....T
+T...b..b.,,..e.T
+T....f..f,,....T
+T......,,,,....T
+TTTTTTT,,,,TTTTT
+
+; shore
+room 13 3
+TTTTTT,,,,TTTTTT
+T.....,,,,.....T
+,,....f.,,e....T
+,,,,,v,,,,.~~~.T
+,,,v,,,,,,.~~~.T
+T...TT.,,,..T..T
+T~~~TT.,,.....,,
+T~~~~~.,,,,,,,,,
+T~~~~~f,,,,,e,,,
+T....,,,,......T
+TTTTT,,,,TTTTTTT
+
+; shore
+room 14 3
+TTTTTTTTTTTTTTTT
+T...T...~~~....T
+T..v..v.~~~.f..T
+T....v.........T
+T..............T
+T.T....v,,,,,..T
+,,.....,,,,,,..T
+,,,,,,,,,..,,..T
+,,,,,,,,...,,..T
+T........,,,,..T
+TTTTTTTTT,,,,TTT
+
+; shore
+room 15 3
+TTTTTTTTTTTTTTTT
+T..............T
+T...TT......v..T
+T...TT.......T.T
+T.....v......TTT
+T......,,,,,,TTT
+T~~~...,,e,,v..T
+T~~~.TT....,,..T
+T~TT.TT....,,..T
+T.TT.....,,,,..T
+TTTTTTTTT,,,,TTT
+
+; forest
+room 0 4
+TTTTTTTTTTTTTTTT
+T..T...........T
+T..T.....Te....T
+T..T...T.T..s.TT
+T.e.TT.T....eb,,
+T...TT.,,,,,,,,,
+T...TT.,,,,,,,,,
+T..TTT..,,.....T
+T..TTT..,,T...bT
+T.....,,,,.....T
+TTTTTT,,,,TTTTTT
+
+; forest
+room 1 4
+TTTTTTT,,,,TTTTT
+TT.....,,,,....T
+TTTTT....,,.Te.T
+TTTTTTe..,,...bT
+,,TTTT..T,,...,,
+,,,,,,,,,,,,,,,,
+,,s,,,,,,,s,,,,,
+T....T.....,,T.T
+T....T.....,,..T
+T......b.,,,,.TT
+TTTTTTTTT,,,,TTT
+
+; forest
+room 2 4
+TTTTTTTTT,,,,TTT
+T..TTTT..,,,,..T
+T..TTTT....e,..T
+T..T.TTTTTT,,..T
+,,.TTTYTTT.s,..T
+,,,,,,,,,,,s,T.T
+,,,,,,,,,,,,.T,,
+T..T...,,,,,,,,,
+T.bT.T.,,,,,,,,,
+T....TTT.......T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 3 4
+TTTTTTTTTTTTTTTT
+T........T...TTT
+TT..TT....gTT.bT
+T.e...s....TTT.T
+T............TTT
+T.....e,,,,e.TTT
+,,.....,,,,,..bT
+,,,,,,,,,.,,...T
+,,,,,,,,T.,,...T
+T..T...b,,,,...T
+TTTTTTTT,,,,TTTT
+
+; plains
+room 4 4
+TTTTTTTTTTTTTTTT
+T.b.TT.........T
+T.f.TT.........T
+T..TTT.........T
+T..TTT...b..bs.T
+T..TTT.,,,e,,f,,
+T......,,,,,,,,,
+T......,,,,,,e,,
+T..........,,..T
+T........,,,,b.T
+TTTTTTTTT,,,,TTT
+
+; plains
+room 5 4
+TT,,,,TTTTTTTTTT
+T.,,,,...f..TT.T
+T...,,......TT.T
+TTT.,,....s..TTT
+TTTe,,..b....TTT
+,,..,,,,,,...TTT
+,,,,,,,,,,.f...T
+,,,,,,,,,,..fe.T
+T......f,,.....T
+T...b.,,,,ff.b.T
+TTTTTT,,,,TTTTTT
+
+; plains
+room 6 4
+TTTTTTTTTTTTTTTT
+T...b....f..b..T
+T.............,,
+T......,,,,,,,,,
+T......,,,,s,,,,
+Tb.....,,......T
+T......,.....f.T
+T..TT..........T
+T..TT....TTe...T
+T........TT....T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 7 4
+TTTTT,,,,TTTTTTT
+T..b.,,,,b.....T
+,,.....,,......T
+,,,,,,,,,......T
+,,,,,,,,,TT....T
+T..b,,,,,TTf..,,
+T.bT,,,,,,,s,,,,
+T.TT,,b,,,,,,,,,
+T...,e...f.....T
+T.,,,,.....f...T
+TT,,,,TTTTTTTTTT
+
+; plains
+room 8 4
+TT,,,,TTTTTTTTTT
+T.,,,,.........T
+TbTT,,s....bb..T
+T.TT,,...s.TT..T
+T...,,.........T
+,,..,,,,,....f.T
+,,,e,,,,,......T
+,,,,,,,,....b..T
+T........f..TT.T
+T......f....TT.T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 9 4
+TTTTTTTTTTTTTTTT
+T..............T
+T..TTbT.e..e...T
+Tf.T+Tf...TT...T
+T.........TTf..T
+T.b....,,..TT..T
+T......,,b....,,
+Tf.....,s,,,,,,,
+T......,,,,,,,,,
+T....f.........T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 10 4
+TTTTTTTT,,,,TTTT
+T.....ff,,,,...T
+T.....b...,,e.,,
+TTT.TT.,,,,,,,,,
+TTT.TT.,,,,,,,,,
+T..f.,,,,,,,...T
+,,...,,,,,,....T
+,,e,,,,,,.TT.sfT
+,,,,,,,,b.fT...T
+T..,,,,........T
+TTT,,,,TTTTTTTTT
+
+; plains
+room 11 4
+TTTTTTTT,,,,TTTT
+T..b....,,,,...T
+,,......b.,,..,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,e,,,
+T......,,,e,...T
+T......,,s,.TT.T
+T......f.TT.TTTT
+T..TT.f.eTT..TTT
+T..TT...b......T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 12 4
+TTTTTTT,,,,TTTTT
+TffT...,,,,....T
+,,TT...f.,,....T
+,,,,,,,,,,,..e.T
+,,,,,,,,,,,...,,
+T...f..,,,,,,,,,
+T......,,,,,,,,,
+Tb...e....f....T
+Tf...Tbs.TT.e.bT
+T....TT..TT..b.T
+TTTTTTTTTTTTTTTT
+
+; shore
+room 13 4
+TTTTT,,,,TTTTTTT
+T....,,,,....f.T
+T~~~~~.,,..e.T.T
+T~TT~~.,,......T
+,,TT.T.,,......T
+,,,,v,,,,...v..T
+,,,,,,,,v......T
+T......,,......T
+T.f....,,......T
+T...f,,,,......T
+TTTTT,,,,TTTTTTT
+
+; shore
+room 14 4
+TTTTTTTTT,,,,TTT
+T.......f,,,,..T
+T....~~~~~.,,f.T
+T....TT~~~.,,.TT
+T....TT....,v..T
+T......,v,,,,..T
+T......,,,,,e.,,
+T......,,,,,,,,,
+T....e.,,,g,,,,,
+T......,,,,T...T
+TTTTTTT,,,,TTTTT
+
+; shore
+room 15 4
+TTTTTTTTT,,,,TTT
+T...^^^^^,,,,..T
+T...^^D^^..,,..T
+T.~~~W=W...,,..T
+T.~~~~W,..e,v..T
+T.~~T~W,,,,,,..T
+,,....=,,,,,...T
+,,,,,,,v,..~~~~T
+,,e,,,,,TT.~~~~T
+T....T..TT.~~~~T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 0 5
+TTTTTT,,,,TTTTTT
+T.....,,,,.TT..T
+T.TT....,,.....T
+T.TTTT.T,,.....T
+T...TTTT,,...b,,
+T...TT.,,,,,,,,,
+TT.....,e,,,,,,,
+T..s..T...Ts...T
+T.b.s....TTTT..T
+T........TTTT..T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 1 5
+TTTTTTTTT,,,,TTT
+TTT......,,,,..T
+TTTeT.TT...,,..T
+T.TT..TT...,,..T
+,,TT.......,,.,,
+,,,,,,,,,,e,,,,,
+,,,,,,,,,,s,,,,,
+TTT.T........TTT
+TTT.T..TTT..bTTT
+T.......TT.....T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 2 5
+TTTTTTTTTTTTTTTT
+T..T...bb......T
+T..T.......g...T
+T....e.T.......T
+,,......TT.TT..T
+,,,,,,e,,..T...T
+,,,,,,,,..T....T
+T...e..........T
+T.......TT.....T
+TT...TT........T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 3 5
+TTTTTTTT,,,,TTTT
+TTT.....,,,,...T
+TTTs......,,...T
+T..T.b..TT,,...T
+T..T...eTT,,..,,
+T......,,,,,,,,,
+T.b....,,,,,,,,,
+T.........T....T
+T.TT......Ts...T
+T....TT........T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 4 5
+TTTTTTTTT,,,,TTT
+T....TT..,,,,..T
+T..e.TT..e.,,..T
+T........b.,,..T
+,,.......e.,,.,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+T....,,........T
+T..b.,,TT.....fT
+T..,,,,TT..f...T
+TTT,,,,TTTTTTTTT
+
+; plains
+room 5 5
+TTTTTT,,,,TTTTTT
+T.....,,,,.....T
+TTT..TT.,,f....T
+TTf.bTT.,,.f..fT
+,,......,e...f.T
+,,,,,,,,,,.....T
+,,,,,,,,,...TT.T
+Tf..e.......TT.T
+T.e....TTb.....T
+T......TT......T
+TTTTTTTTTTTTTTTT
+
+; home
+room 6 5
+TTTTTTTTTTTTTTTT
+T^^^^^TTTTT+TTTT
+T^^D^^..TT....TT
+T^^,^^.......e..
+T...,.....TT....
+T....,,,,,,,,,,,
+T.e..........b..
+TT....TT........
+TT....TT....e...
+TTTT........TTTT
+TTTTTT,,,,TTTTTT
+
+; home
+room 7 5
+TT,,,,TTTTTTTTTT
+TT....~~~~....TT
+T.....~~~~.....T
+..s...~~~~...s.T
+................
+,,,,,,,,,,,,,,,,
+.....b....b.....
+..TT........TT..
+..TT...g....TT..
+T...............
+TTTTTT,,,,TTTTTT
+
+; home
+room 8 5
+TTTTTTTTTTTTTTTT
+T^^^^^^^^^^^^^^T
+T^^^^^^^^^^^^^^T
+T^^+^^^^^^^^^^^T
+......,,,.....^T
+,,,,,,,..v....^T
+.....v.....v..^T
+..^^.......^^.^T
+..^^..s....^^..T
+...............T
+TTTTTT,,,,TTTTTT
+
+; plains
+room 9 5
+TTTTTTTTTTTTTTTT
+T.......TT..b..T
+T.......TT.....T
+T......f.......T
+T.......f.....,,
+T.f.bT.,,,,,,,,,
+T...TT.,,ee,,,,,
+T..e..f....b...T
+T..f...........T
+T..............T
+TTTTTTTTTTTTTTTT
+
+; dunes
+room 10 5
+^^^....^^^^^^^^^
+^,,....,^,,,,,,^
+^,,^,..,s,,,,,,^
+^,,,,..^^,,,,,^^
+..,,^..^^,,,,,,^
+..v....s......,^
+..............,^
+^,,,,,,,^^,,..,^
+^,,,,,,^^^,,..,^
+^,,,,,,^^,....,^
+^^^^^^^^^^....^^
+
+; dunes
+room 11 5
+^^^^^^^^^^^^^^^^
+^,,,,,,,,,,,,,,^
+^^,,,,,,,,^,,,,^
+^,,,,,,,,,,,,,,^
+^,,,,,,,^,,,s,,^
+^,,,,,,...,,v,,^
+^,,,,,,...,,,,..
+^,,,,,,.v.......
+^,,,,,,...v.....
+^,,,,,....,,,,,^
+^^^^^^....^^^^^^
+
+; dunes
+room 12 5
+^^^^^^^^^^^^^^^^
+^,,,,,,,,,,^^,,^
+^,,,,g,,,v,,,,,^
+^,,,v,,,,,,,,,,^
+^,,,,,,,,,,,,,,^
+^,,^^,,..,s,,,,^
+..,^^,,..,,,,,b^
+.........,^,,,,^
+........,,,,,,,^
+^,,,,,,,,,,,,,,^
+^^^^^^^^^^^^^^^^
+
+; shore
+room 13 5
+TTTTT,,,,TTTTTTT
+TTT..,,,,f.....T
+TfTT...,,....T.T
+T.TT...,,......T
+T......,,......T
+T....v.,,,,,,,.T
+T....v.,,,,,,,,,
+T~~~~~.,,,,,,,,,
+T~~~~~.,,,,e,,,,
+T..~~~....,,,,.T
+TTTTTTTTTT,,,,TT
+
+; shore
+room 14 5
+TTTTTTT,,,,TTTTT
+T~~~~~.,,,,....T
+T~~~~~..v,,....T
+T..~~~...,,....T
+T..~TT...,,..e.T
+TT..TT.,,,,ev..T
+,,.....,,,.T..,,
+,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+T.........T....T
+TTTTTTTTTTTTTTTT
+
+; shore
+room 15 5
+TTTTTTTTTTTTTTTT
+T............TTT
+T........v...TTT
+T...v..........T
+T...T..........T
+T...,,,,v~~~~..T
+,,..,,,,,~~~~v.T
+,,,,,,,,,...f..T
+,,,,,,,,.......T
+T.,,,,......T..T
+TT,,,,TTTTTTTTTT
+
+; forest
+room 0 6
+TTTTTTTTTTTTTTTT
+T....^^^^^.....T
+T...T^^!^^.T..,,
+T....s.,,,,,,,,,
+TTT...s,,,,,,,,,
+T..T...,,,.....T
+Tb...e.,,,...TTT
+T.......,,TeTTTT
+T.TTT...,,T....T
+T.TTT.,,,,.....T
+TTTTTT,,,,TTTTTT
+
+; forest
+room 1 6
+TTTTTTTTTTTTTTTT
+T...T..T....b..T
+,,e....TT......T
+,,,,,,,,,......T
+,,,,,e,,,eT..TTT
+T.s..Tb,,..TT.,,
+T....T.,,,,,,,,,
+T......,,,,,,,,,
+T.....TTT....b.T
+T.....TTT......T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 2 6
+TTTTTTTTTTTTTTTT
+TT..TTT..TT....T
+T...T...eTT...,,
+T.T.T.T,,,,,,,,,
+T.....T,,,,,,,,,
+,,.....,,......T
+,,,,,,,,s..e...T
+,,,,,,,,.......T
+T..TTTT.TT.....T
+T....TT.TTT.T.bT
+TTTTTTTTTTTTTTTT
+
+; forest
+room 3 6
+TTTTTTTTTTTTTTTT
+T.Tb...T.......T
+,,T.T..T...b..,,
+,,,,,,,,,,,s,,,,
+,,,,,,,g,,,,,,,,
+TTTT,,,,,....b.T
+TTTT,,,,T......T
+T...,,.TT....TTT
+T...s,.TTTT.TTTT
+T.,,,,.T.....TTT
+TT,,,,TTTTTTTTTT
+
+; plains
+room 4 6
+TTT,,,,TTTTTTTTT
+T.f,,,,...b.f.fT
+,,..e,,.f..b...T
+,,,,,,,,,.....,,
+,,,,,,,,,,,,,,,,
+T....,,,,,,,,,,,
+T..TT,,,,,...b.T
+T..TTT..,,e....T
+T..TTe..,,....bT
+T..TTb,,,,.f...T
+TTTTTT,,,,TTTTTT
+
+; plains
+room 5 6
+TTTTTTTTTTTTTTTT
+T.b........TT..T
+T..........TTf.T
+,,bb.......TT..T
+,,,,,,,,,..TTe,,
+,,,,,,,,,,,,,,,,
+T.TT..b,,,,,,,,,
+T.TT...eb,,....T
+T........,,....T
+T...f..,,,,....T
+TTTTTTT,,,,TTTTT
+
+; home
+room 6 6
+TTTTTT,,,,TTTTTT
+T.....,,,,.....T
+T..~~~~~......e.
+T..~~~~~~.......
+...~~~~~~...,,,,
+....~~~~....,...
+............,...
+T..b..e.....,...
+T.......TT..,...
+TT......TT.....T
+TTTTTT,,,,TTTTTT
+
+; home
+room 7 6
+TTTTTT,,,,TTTTTT
+T.....,,,,.....T
+..f...,,,,...f..
+..............s.
+,,,,,,,,,,,,,,,,
+......,,,,......
+...b..,,,,..b...
+..e...,,,,......
+..............e.
+T.....,,,,.....T
+TTTTTT,,,,TTTTTT
+
+; home
+room 8 6
+TTTTTT,,,,TTTTTT
+T.....,,,,..^^^T
+......,,,....^^T
+.........v...^^T
+,,,,,,,,,.......
+.......,.....v..
+..^^...,........
+..^^...,..s....T
+.......,.......T
+T......,.......T
+TTTTTT,,,,TTTTTT
+
+; plains
+room 9 6
+TTTTTTTTTTTTTTTT
+T......f.....TTT
+T..f.........TTT
+T.....sbTT.b..fT
+,,....e.Tf.....T
+,,,,,,,,,......T
+,,,,,,,,......bT
+T...fb.........T
+T..............T
+T.............bT
+TTTTTTTTTTTTTTTT
+
+; dunes
+room 10 6
+^^^^^^^^^^....^^
+^,,,^^,,,,....,^
+^,,,,,,,,,,b..,^
+^,,,,,,,,,,,....
+^,,,,,,..v......
+^,,,,....v......
+^,,,,........,,^
+^,,,,..^^,,,,,,^
+^,,^,..^^,,,,b,^
+^,,....,,,,,,,^^
+^^^....^^^^^^^^^
+
+; dunes
+room 11 6
+^^^^^^....^^^^^^
+^^^^^^....^^,^O^
+^^^!^^,,..^^,,..
+..,..,,..v......
+..........s.....
+.....v........,^
+^,,,^^,.......,^
+^,,,^^,,,,,,..,^
+^,,,,,,,,,,,..,^
+^,,,,,,,,,....,^
+^^^^^^^^^^....^^
+
+; dunes
+room 12 6
+^^^^^^^^^^^^^^^^
+^,,^^,,,,^,,,,,^
+..,^^,b^,,,,,,,^
+..v......,,,,,,^
+.....v...,,,,v,^
+^,^^,,,..,,,,,,^
+^,,,,,,..,,,,,..
+^,,,,^^.........
+^b,,^^v.........
+^,,,,,,,,^,,,,,^
+^^^^^^^^^^^^^^^^
+
+; shore
+room 13 6
+TTTTTTTTTT,,,,TT
+T.~~~~....,,,,.T
+T.~~~~......,,.T
+T.~~ff......,,,,
+T.Tv...,,,,,,,,,
+T....,,,,,,,v,,,
+,,.T.,,,,,,,,..T
+,,,,,,,,,......T
+,,,,,,,v~~~~e..T
+T..,,,,.~~~~..fT
+TTT,,,,TTTTTTTTT
+
+; shore
+room 14 6
+TTTTTTTTTTTTTTTT
+T..bbb.........T
+T..bhbT.....v..T
+,,vbbb..f..v...T
+,,e,,,,,,..T..,,
+,,,,,,,,,,,,,,,,
+T...~~~,,,,,,,,,
+T...~~~..,,.TTTT
+T.......T,,..TTT
+T...f..,,,,....T
+TTTTTTT,,,,TTTTT
+
+; shore
+room 15 6
+TT,,,,TTTTTTTTTT
+T.,,,,..~~~~TTTT
+T...,,..~~~~TTTT
+T...,,v........T
+,,T.,,f..~~~...T
+,,,,,,,,,~~~e..T
+,,,,,,,,.~~~...T
+T...,,......f.TT
+T.e.,,.....v...T
+T.,,,,......f..T
+TT,,,,TTTTTTTTTT
+
+; forest
+room 0 7
+TTTTTT,,,,TTTTTT
+T.....,,,,T....T
+T......T,,T....T
+T..s....,,.Te..T
+T..bT...,,.....T
+T...T..,,e.....T
+T...T..,,.eT...T
+T.T.T......TT..T
+T...TT.....TTTTT
+T....T.....TT..T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 1 7
+TTTTTTTTTTTTTTTT
+T.TTT.bT.....T.T
+T.TTTTTTTs.....T
+T.Ts...TT...s.,,
+T.T....,,,,,,,,,
+T.T....,,,,,,,,,
+T.TT...,...s.b.T
+T.TT...........T
+T..........T...T
+T....TTT.....b.T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 2 7
+TTTTTTTTTTTTTTTT
+T........TT....T
+T...b..T.TT....T
+,,.....T..T....T
+,,,,,,,,,TTe...T
+,,,,,,,,,bb....T
+T...TT.,,..e..,,
+T..TT..,,,,,,,,,
+T..TTT.,,,,,,,,,
+T....T.....T.T.T
+TTTTTTTTTTTTTTTT
+
+; forest
+room 3 7
+TT,,,,TTTTTTTTTT
+TT,,,,..Tb....bT
+TT..,,.TTT....,,
+T.TT,,.e,,,,,,,,
+T.TT,,.,,,,,,,,,
+T.b.,,,,,......T
+,,..,,,,,.TTTT.T
+,,,,,,,,e.TTTT.T
+,,,,,,,,TTTT...T
+T..TTT..TTTT.TTT
+TTTTTTTTTTTTTTTT
+
+; plains
+room 4 7
+TTTTTT,,,,TTTTTT
+T.....,,,,..f..T
+,,.f.bs.,,.....T
+,,,,,,,,,,.....T
+,,,,,,,,,ef....T
+T..TT.g,,,.....T
+T..TT..,,....TTT
+T..TTf.......TTT
+T...f....b.....T
+T..........b...T
+TTTTTTTTTTTTTTTT
+
+; plains
+room 5 7
+TTTTTTT,,,,TTTTT
+T....TT,,,,....T
+T....TT..,,....T
+T........,,....T
+T...b....,,....T
+T......,,,,....T
+T...TTT,,,b...fT
+T...TTT...sf...T
+T.....TT....TT.T
+T.....TT....TT.T
+TTTTTTTTTTTTTTTT
+
+; home
+room 6 7
+TTTTTT,,,,TTTTTT
+T.....,,,,.....T
+T..TT.,,,,.TT...
+T..TT.,,,,.TT...
+T.....,,,,,,,,,,
+T..e..........e.
+T.......b.......
+T..TT......TT...
+T..TT......TT..T
+T..............T
+TTTTTTTTTTTTTTTT
+
+; home
+room 7 7
+TTTTTT,,,,TTTTTT
+T.....,,,,.....T
+..........f.....
+.....w..........
+,,,,,,,,,,,,,,,,
+........P.......
+...f............
+.TT..........TT.
+TTT..........TT.
+T..............T
+TTTTTTTTTTTTTTTT
+
+; home
+room 8 7
+TTTTTT,,,,TTTTTT
+T.....,,,,.....T
+..........~~~~TT
+....s.....~~~~TT
+,,,,,,,,,,,~~~TT
+..........~~~~TT
+....b.....~~~~TT
+..........g...TT
+..v...........TT
+T.............TT
+TTTTTTTTTTTTTTTT
+
+; plains
+room 9 7
+TTTTTTTTTTTTTTTT
+T........f.....T
+T.............,,
+T....bT,,,,,,,,,
+T....TT,,,,,,,,,
+T.....es,......T
+T.TT...,...f.b.T
+T.TT......TT...T
+T.........TTf..T
+T..............T
+TTTTTTTTTTTTTTTT
+
+; dunes
+room 10 7
+^^^....^^^^^^^^^
+^,,....,,,,,,,,^
+..,,,..,,,,,,^,^
+.....v...,,,,,..
+............g...
+^,,,,...........
+^,,,,...v,,,,,,^
+^,^^^,,,,,,,,,,^
+^,,^^,,,,,,,,b,^
+^,,,,,,,b,,,,,,^
+^^^^^^^^^^^^^^^^
+
+; dunes
+room 11 7
+^^^^^^^^^^....^^
+^,,,,,,,,,....,^
+^,,,,,,^^,,,..,^
+..,,,,s,,,^^..,^
+.........,^^..,^
+..........s...,^
+^,,,,,,......^^^
+^,,,,,,,,v,,,^^^
+^,,,,,,,,,,,,b,^
+^,,,,,,b,,,,,,,^
+^^^^^^^^^^^^^^^^
+
+; dunes
+room 12 7
+^^^^^^^^^^^^^^^^
+^,,,,,,,,,,,,,,^
+^,,,,,,,,^^,,,,^
+^,^^,,,,,,,,,,,^
+^,^^,,,,,,,,,,..
+^,,,,,,.........
+^,,^^,s.........
+^,,,,,,,,,g,bv,^
+^,,,,^^^^,,,,,,^
+^,,,,,^^^,,,,,,^
+^^^^^^^^^^^^^^^^
+
+; shore
+room 13 7
+TTT,,,,TTTTTTTTT
+T.f,,,,........T
+T....,,........T
+T...v,,TT......T
+,,...v,TT......T
+,,,,,,,,,.v...,,
+,,,,,,,,,,,,,,,,
+T~f~~..,,,,,,,,,
+T~~~T...T......T
+T~~~~..f.......T
+TTTTTTTTTTTTTTTT
+
+; shore
+room 14 7
+TTTTTTT,,,,TTTTT
+T......,,,,....T
+T.~~~~~..,,~~~~T
+T.~~~~T..,,~~~~T
+T.~~~~~..,,~~~~T
+,,.....,,v,TT..T
+,,,,,,,v,,.TT..T
+,,,,,,,,..v....T
+T........v.ffT.T
+T......T....TT.T
+TTTTTTTTTTTTTTTT
+
+; shore
+room 15 7
+TT,,,,TTTTTTTTTT
+T.,,,,.....TT..T
+T...,,TT.v.TT..T
+T...,,TT.T.....T
+T...,,....v....T
+T...,,,,,.....TT
+T...,,,,.f.....T
+T.......v......T
+T......~~~~....T
+T......f~~~....T
+TTTTTTTTTTTTTTTT

@@ -1,0 +1,7 @@
+/target
+/saves
+*.sav
+*.tmp
+/previews
+/sprites
+__pycache__/

@@ -1,0 +1,21 @@
+[package]
+name = "rustbound"
+version = "0.1.0"
+edition = "2021"
+description = "A top-down 8-bit style action-adventure: explore the overworld, clear dungeons, recover the Sunstone Shards."
+default-run = "rustbound"
+license = "MIT"
+
+[dependencies]
+# Pure-Rust, cross-platform (Windows / macOS / Linux) windowing + 2D rendering.
+# Audio is disabled to keep the Linux system dependencies minimal.
+macroquad = { version = "0.4", default-features = false }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"

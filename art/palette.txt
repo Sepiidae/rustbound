@@ -1,0 +1,60 @@
+; Rustbound sprite palette: <char> <r> <g> <b>
+; '.' is always transparent. Shared by the game (src/art.rs) and the Python tools.
+; Inspired by the NES's limited colours: every sprite uses an outline plus a few shades.
+K 24 20 32
+k 10 8 12
+W 255 255 255
+; skin
+s 244 196 150
+S 196 136 96
+; hair
+h 214 104 40
+H 146 58 22
+; cloak blue
+c 120 160 245
+b 60 100 210
+B 34 54 136
+; gold
+f 255 236 120
+y 236 192 64
+Y 164 112 30
+; leather
+n 120 76 42
+N 72 44 24
+; metal
+z 236 242 250
+m 196 206 222
+x 140 140 158
+X 84 84 100
+; pink (blob)
+q 255 184 214
+p 232 96 150
+P 150 44 98
+; orange (spitter, fire)
+a 255 196 120
+o 236 128 52
+O 156 66 18
+; purple (bat, the Hollow King)
+u 196 156 244
+v 136 78 200
+V 74 36 124
+; red
+t 244 116 104
+r 206 40 52
+R 120 18 30
+; ivory (horn, bone)
+i 240 232 206
+I 180 164 136
+; green (plants)
+l 140 224 140
+g 60 170 90
+G 28 98 52
+; teal (water creatures)
+e 120 220 230
+w 40 160 190
+T 18 90 120
+; sand
+d 226 196 128
+D 168 128 66
+; ember
+E 255 120 40

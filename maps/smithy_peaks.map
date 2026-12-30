@@ -1,0 +1,32 @@
+; Mountain Smithy -------------------------------------------------------------
+; An interior: one 16x11 room entered from the overworld.
+;   greeting: <text>              shown on entering ({hint} = the seer's advice)
+;   keeper <x> <y> <sprite>       someone behind the counter (blocks the way)
+;   ware <x> <y> <item|gamble|spring> <price>   step on it to pay and take it
+;   item <x> <y> <kind>           a free treasure, taken once
+; Tiles as in dungeons: # wall  _ floor  B block  ~ water  S stairs out (needs a warp)
+; ---------------------------------------------------------------------------
+name: Mountain Smithy
+kind: interior
+rooms: 1 x 1
+greeting: Smith: "Few find my forge. For 80 gems I'll sell you sunsteel."
+keeper 7 3 keeper
+ware 5 5 sunsteel_blade 80
+ware 9 5 bombs 10
+
+; the stairs lead back out to the door
+warp 7 10 overworld 170 14
+warp 8 10 overworld 170 14
+
+room 0 0
+################
+#______________#
+#_BB________BB_#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#######SS#######

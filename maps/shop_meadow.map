@@ -1,0 +1,33 @@
+; Meadow General Store -------------------------------------------------------------
+; An interior: one 16x11 room entered from the overworld.
+;   greeting: <text>              shown on entering ({hint} = the seer's advice)
+;   keeper <x> <y> <sprite>       someone behind the counter (blocks the way)
+;   ware <x> <y> <item|gamble|spring> <price>   step on it to pay and take it
+;   item <x> <y> <kind>           a free treasure, taken once
+; Tiles as in dungeons: # wall  _ floor  B block  ~ water  S stairs out (needs a warp)
+; ---------------------------------------------------------------------------
+name: Meadow General Store
+kind: interior
+rooms: 1 x 1
+greeting: Shopkeep: "Welcome, traveller! Step on what you'd like."
+keeper 7 3 keeper
+ware 4 5 buckler 20
+ware 7 5 bombs 10
+ware 10 5 elixir 15
+
+; the stairs lead back out to the door
+warp 7 10 overworld 107 57
+warp 8 10 overworld 107 57
+
+room 0 0
+################
+#______________#
+#_B__________B_#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#______________#
+#######SS#######

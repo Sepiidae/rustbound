@@ -1,0 +1,30 @@
+; Hidden Shrine -------------------------------------------------------------
+; An interior: one 16x11 room entered from the overworld.
+;   greeting: <text>              shown on entering ({hint} = the seer's advice)
+;   keeper <x> <y> <sprite>       someone behind the counter (blocks the way)
+;   ware <x> <y> <item|gamble|spring> <price>   step on it to pay and take it
+;   item <x> <y> <kind>           a free treasure, taken once
+; Tiles as in dungeons: # wall  _ floor  B block  ~ water  S stairs out (needs a warp)
+; ---------------------------------------------------------------------------
+name: Hidden Shrine
+kind: interior
+rooms: 1 x 1
+greeting: A hidden shrine. A heart glows on the altar.
+item 7 4 heart_container
+
+; the stairs lead back out to the door
+warp 7 10 overworld 120 2
+warp 8 10 overworld 120 2
+
+room 0 0
+################
+#______________#
+#______________#
+#____B____B____#
+#______________#
+#______________#
+#____B____B____#
+#______________#
+#______________#
+#______________#
+#######SS#######
